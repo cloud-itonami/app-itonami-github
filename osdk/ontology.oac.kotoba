@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-github
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.itonamigithubregistry.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-github")
+  (:iri-base "https://itonami.cloud/ns/itonami-github-registry#")
+
+  (class :itonami-github-registry/ProjectRegistry
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-github-registry/DomainGovernedArtifact])
+    (:primary-key :itonami-github-registry/entityId)
+    (:required [:itonami-github-registry/entityId :itonami-github-registry/repoSlug :itonami-github-registry/wave :itonami-github-registry/category :itonami-github-registry/primaryLanguage :itonami-github-registry/lastSyncedAt :itonami-github-registry/isActive])
+    (:invariant "Every ProjectRegistryEntry must have a unique repoSlug and a valid wave number between 1 and 5.")
+    (:meaning "governed-entity"))
+
+  (class :itonami-github-registry/KotobaTypeDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-github-registry/DomainGovernedArtifact])
+    (:primary-key :itonami-github-registry/entityId)
+    (:required [:itonami-github-registry/entityId :itonami-github-registry/typeName :itonami-github-registry/schemaVersion :itonami-github-registry/fieldCount :itonami-github-registry/isAbstract :itonami-github-registry/definedAt])
+    (:invariant "A KotobaSchemaNode must define at least one field and cannot have duplicate field names within the same type.")
+    (:meaning "type-definition"))
+
+  (class :itonami-github-registry/MigrationArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-github-registry/DomainGovernedArtifact])
+    (:primary-key :itonami-github-registry/entityId)
+    (:required [:itonami-github-registry/entityId :itonami-github-registry/artifactType :itonami-github-registry/sourceWave :itonami-github-registry/targetWave :itonami-github-registry/isBlocking :itonami-github-registry/completedAt])
+    (:invariant "A MigrationWaveBoundary must not have isBlocking set to true when both sourceWave and targetWave are equal.")
+    (:meaning "transition-gate"))
+
+  (class :itonami-github-registry/AppviewConfig
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-github-registry/DomainGovernedArtifact])
+    (:primary-key :itonami-github-registry/entityId)
+    (:required [:itonami-github-registry/entityId :itonami-github-registry/viewMode :itonami-github-registry/cacheTtlSeconds :itonami-github-registry/enableStreaming :itonami-github-registry/deployedAt])
+    (:invariant "An AppviewRenderContext must have cacheTtlSeconds greater than zero and a valid viewMode from the set {list, detail, graph}.")
+    (:meaning "presentation-layer"))
+
+  (class :itonami-github-registry/GovernanceOwner
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-github-registry/DomainGovernedArtifact])
+    (:primary-key :itonami-github-registry/entityId)
+    (:required [:itonami-github-registry/entityId :itonami-github-registry/ownerName :itonami-github-registry/ownedProjectCount :itonami-github-registry/reviewCadenceDays :itonami-github-registry/lastReviewAt])
+    (:invariant "A GovernanceOwnershipRecord must have reviewCadenceDays between 1 and 90, and lastReviewAt must not be null for active owners.")
+    (:meaning "accountability"))
+
+  (class :itonami-github-registry/RegistryTestSuite
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-github-registry/DomainGovernedArtifact])
+    (:primary-key :itonami-github-registry/entityId)
+    (:required [:itonami-github-registry/entityId :itonami-github-registry/suiteName :itonami-github-registry/testCount :itonami-github-registry/passRate :itonami-github-registry/lastRunAt :itonami-github-registry/isCiBlocking])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A test suite record that validates Kotoba type definitions and registry integrity."))
+
+  (relation :itonami-github-registry/projectHasKotobaType
+    (:from :itonami-github-registry/ProjectRegistry)
+    (:to :itonami-github-registry/KotobaTypeDefinition)
+    (:foreign-key :itonami-github-registry/entityId))
+
+  (relation :itonami-github-registry/projectHasMigration
+    (:from :itonami-github-registry/ProjectRegistry)
+    (:to :itonami-github-registry/MigrationArtifact)
+    (:foreign-key :itonami-github-registry/entityId))
+
+  (relation :itonami-github-registry/projectUsesAppview
+    (:from :itonami-github-registry/ProjectRegistry)
+    (:to :itonami-github-registry/AppviewConfig)
+    (:foreign-key :itonami-github-registry/entityId))
+
+  (relation :itonami-github-registry/ownerGovernsProject
+    (:from :itonami-github-registry/GovernanceOwner)
+    (:to :itonami-github-registry/ProjectRegistry)
+    (:foreign-key :itonami-github-registry/entityId))
+
+  (relation :itonami-github-registry/kotobaTypeValidatedBy
+    (:from :itonami-github-registry/KotobaTypeDefinition)
+    (:to :itonami-github-registry/RegistryTestSuite)
+    (:foreign-key :itonami-github-registry/entityId))
+
+  (action :itonami-github-registry/sync-project-registry
+    (:target :itonami-github-registry/ProjectRegistry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger a synchronization of the project registry entry against the upstream GitHub repository, updating metadata and lastSyncedAt timestamp."))
+
+  (action :itonami-github-registry/promote-migration-wave
+    (:target :itonami-github-registry/MigrationArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a migration artifact as completed and advance the associated project to the next wave."))
+
+  (action :itonami-github-registry/register-kotoba-type
+    (:target :itonami-github-registry/KotobaTypeDefinition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a Kotoba S-form type definition in the registry, validating schema compatibility."))
+
+  (action :itonami-github-registry/assign-governance-owner
+    (:target :itonami-github-registry/GovernanceOwner)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assign or reassign a governance owner to a project registry entry."))
+
+  (action :itonami-github-registry/run-validation-suite
+    (:target :itonami-github-registry/RegistryTestSuite)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute the test suite against linked Kotoba type definitions and update pass rate and lastRunAt."))
+
+)
