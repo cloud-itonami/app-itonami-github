@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace assignGovernanceOwner {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    assignedAt: {
+      displayName: 'AssignedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,6 +41,12 @@ export namespace assignGovernanceOwner {
       nullable: false;
       type: 'string';
     };
+    escalationLevel: {
+      displayName: 'EscalationLevel';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -41,17 +59,11 @@ export namespace assignGovernanceOwner {
       nullable: false;
       type: 'string';
     };
-    lastReviewAt: {
-      displayName: 'LastReviewAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
-    };
-    ownedProjectCount: {
-      displayName: 'OwnedProjectCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      type: 'string';
     };
     ownerName: {
       displayName: 'OwnerName';
@@ -59,11 +71,17 @@ export namespace assignGovernanceOwner {
       nullable: false;
       type: 'string';
     };
-    reviewCadenceDays: {
-      displayName: 'ReviewCadenceDays';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    teamAffiliation: {
+      displayName: 'TeamAffiliation';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,26 +98,32 @@ export namespace assignGovernanceOwner {
   };
 
   /**
-   * Assign or reassign a governance owner to a project registry entry.
+   * Assigns or updates governance ownership for a project registry entry, setting escalation level.
    */
   export interface Params {
+    readonly assignedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
+    readonly escalationLevel?: ActionParam.PrimitiveType<'integer'> | null;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastReviewAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly ownedProjectCount: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly ownerName: ActionParam.PrimitiveType<'string'>;
 
-    readonly reviewCadenceDays: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly teamAffiliation: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace assignGovernanceOwner {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assign or reassign a governance owner to a project registry entry.
+     * Assigns or updates governance ownership for a project registry entry, setting escalation level.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: assignGovernanceOwner.Params,
@@ -124,28 +148,31 @@ export namespace assignGovernanceOwner {
 }
 
 /**
- * Assign or reassign a governance owner to a project registry entry.
+ * Assigns or updates governance ownership for a project registry entry, setting escalation level.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} assignedAt
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"integer">} [escalationLevel]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastReviewAt]
- * @param {ActionParam.PrimitiveType<"integer">} ownedProjectCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} ownerName
- * @param {ActionParam.PrimitiveType<"integer">} reviewCadenceDays
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} teamAffiliation
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface assignGovernanceOwner extends ActionDefinition<assignGovernanceOwner.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'assignGovernanceOwner';
-    description: 'Assign or reassign a governance owner to a project registry entry.';
+    description: 'Assigns or updates governance ownership for a project registry entry, setting escalation level.';
     displayName: 'Assign Governance Owner';
     modifiedEntities: {
       GovernanceOwner: {

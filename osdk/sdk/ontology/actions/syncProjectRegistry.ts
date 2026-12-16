@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace syncProjectRegistry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     category: {
       displayName: 'Category';
       multiplicity: false;
@@ -53,22 +59,34 @@ export namespace syncProjectRegistry {
       nullable: true;
       type: 'boolean';
     };
-    lastSyncedAt: {
-      displayName: 'LastSyncedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    primaryLanguage: {
-      displayName: 'PrimaryLanguage';
+    language: {
+      displayName: 'Language';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    repoSlug: {
-      displayName: 'RepoSlug';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    projectName: {
+      displayName: 'ProjectName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    registrySyncedAt: {
+      displayName: 'RegistrySyncedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,9 +110,11 @@ export namespace syncProjectRegistry {
   };
 
   /**
-   * Trigger a synchronization of the project registry entry against the upstream GitHub repository, updating metadata and lastSyncedAt timestamp.
+   * Synchronizes a project entry into the Itonami GitHub registry, updating wave assignment and active status.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly category: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -109,11 +129,15 @@ export namespace syncProjectRegistry {
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastSyncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly language?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly primaryLanguage?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly repoSlug: ActionParam.PrimitiveType<'string'>;
+    readonly projectName: ActionParam.PrimitiveType<'string'>;
+
+    readonly registrySyncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace syncProjectRegistry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Trigger a synchronization of the project registry entry against the upstream GitHub repository, updating metadata and lastSyncedAt timestamp.
+     * Synchronizes a project entry into the Itonami GitHub registry, updating wave assignment and active status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: syncProjectRegistry.Params,
@@ -140,12 +164,13 @@ export namespace syncProjectRegistry {
 }
 
 /**
- * Trigger a synchronization of the project registry entry against the upstream GitHub repository, updating metadata and lastSyncedAt timestamp.
+ * Synchronizes a project entry into the Itonami GitHub registry, updating wave assignment and active status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} category
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -153,9 +178,11 @@ export namespace syncProjectRegistry {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastSyncedAt]
- * @param {ActionParam.PrimitiveType<"string">} [primaryLanguage]
- * @param {ActionParam.PrimitiveType<"string">} repoSlug
+ * @param {ActionParam.PrimitiveType<"string">} [language]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} projectName
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registrySyncedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"integer">} wave
@@ -163,7 +190,7 @@ export namespace syncProjectRegistry {
 export interface syncProjectRegistry extends ActionDefinition<syncProjectRegistry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'syncProjectRegistry';
-    description: 'Trigger a synchronization of the project registry entry against the upstream GitHub repository, updating metadata and lastSyncedAt timestamp.';
+    description: 'Synchronizes a project entry into the Itonami GitHub registry, updating wave assignment and active status.';
     displayName: 'Sync Project Registry';
     modifiedEntities: {
       ProjectRegistry: {

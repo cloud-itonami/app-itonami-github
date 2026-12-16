@@ -4,6 +4,7 @@ export {
   registerKotobaType,
   runValidationSuite,
   syncProjectRegistry,
+  updateAppviewExecutionMode,
 } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
@@ -12,9 +13,11 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   AppviewConfig,
+  RepositoryAnchor,
   GovernanceOwner,
   KotobaTypeDefinition,
   MigrationArtifact,
+  SekaiShushuDomain,
   ProjectRegistry,
   RegistryTestSuite,
 } from './ontology/objects.js';

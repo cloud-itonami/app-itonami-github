@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ProjectRegistry } from './ProjectRegistry.js';
-import type { RegistryTestSuite } from './RegistryTestSuite.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,37 +17,39 @@ import type {
 
 export namespace KotobaTypeDefinition {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'definedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'fieldCount'
     | 'governanceStatus'
-    | 'isAbstract'
+    | 'isRegistered'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'schemaVersion'
     | 'typeName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly projectRegistries: $SingleLinkAccessor<ProjectRegistry>;
-    readonly validationSuites: RegistryTestSuite.ObjectSet;
+    readonly projectRegistry: $SingleLinkAccessor<ProjectRegistry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DefinedAt'
+     *   display name: 'CreatedAt'
      */
-    readonly definedAt: $PropType['timestamp'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -82,9 +83,27 @@ export namespace KotobaTypeDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'IsAbstract'
+     *   display name: 'IsRegistered'
      */
-    readonly isAbstract: $PropType['boolean'] | undefined;
+    readonly isRegistered: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +158,7 @@ export interface KotobaTypeDefinition extends $ObjectTypeDefinition {
     strictProps: KotobaTypeDefinition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotobaTypeDefinition';
-    description: 'An S-form type definition within the Kotoba schema system, used to model domain entities for the Itonami platform.';
+    description: 'A Kotoba S-form type definition used for ontology object classification and validation within the Itonami system.';
     displayName: 'Kotoba Type Definition';
     icon: {
       type: 'blueprint';
@@ -148,14 +167,13 @@ export interface KotobaTypeDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      projectRegistries: $ObjectMetadata.Link<ProjectRegistry, false>;
-      validationSuites: $ObjectMetadata.Link<RegistryTestSuite, true>;
+      projectRegistry: $ObjectMetadata.Link<ProjectRegistry, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +182,15 @@ export interface KotobaTypeDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DefinedAt'
+       *   display name: 'CreatedAt'
        */
-      definedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,9 +224,27 @@ export interface KotobaTypeDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAbstract'
+       *   display name: 'IsRegistered'
        */
-      isAbstract: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isRegistered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

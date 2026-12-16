@@ -17,29 +17,31 @@ import type {
 
 export namespace AppviewConfig {
   export type PropertyKeys =
-    | 'cacheTtlSeconds'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deployedAt'
+    | 'domainRef'
     | 'egressPermitted'
-    | 'enableStreaming'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'statusLabel'
     | 'updatedAt'
     | 'validationDigest'
-    | 'viewMode';
+    | 'viewName';
 
   export interface Links {
-    readonly projectRegistries: $SingleLinkAccessor<ProjectRegistry>;
+    readonly governedProjects: ProjectRegistry.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CacheTtlSeconds'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cacheTtlSeconds: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,21 +51,15 @@ export namespace AppviewConfig {
     /**
      *   property status: active
      *
-     *   display name: 'DeployedAt'
+     *   display name: 'DomainRef'
      */
-    readonly deployedAt: $PropType['timestamp'] | undefined;
+    readonly domainRef: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EnableStreaming'
-     */
-    readonly enableStreaming: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -85,6 +81,24 @@ export namespace AppviewConfig {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StatusLabel'
+     */
+    readonly statusLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -97,9 +111,9 @@ export namespace AppviewConfig {
     /**
      *   property status: active
      *
-     *   display name: 'ViewMode'
+     *   display name: 'ViewName'
      */
-    readonly viewMode: $PropType['string'] | undefined;
+    readonly viewName: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +144,7 @@ export interface AppviewConfig extends $ObjectTypeDefinition {
     strictProps: AppviewConfig.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AppviewConfig';
-    description: 'Configuration record for the appview service layer that renders GitHub project views.';
+    description: 'Configuration artifact for the Itonami appview layer, controlling how registry data is surfaced to consumers.';
     displayName: 'Appview Configuration';
     icon: {
       type: 'blueprint';
@@ -139,13 +153,13 @@ export interface AppviewConfig extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      projectRegistries: $ObjectMetadata.Link<ProjectRegistry, false>;
+      governedProjects: $ObjectMetadata.Link<ProjectRegistry, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +168,9 @@ export interface AppviewConfig extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CacheTtlSeconds'
+       *   display name: 'CanonicalTargetId'
        */
-      cacheTtlSeconds: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,21 +180,15 @@ export interface AppviewConfig extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeployedAt'
+       *   display name: 'DomainRef'
        */
-      deployedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      domainRef: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EnableStreaming'
-       */
-      enableStreaming: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,6 +210,24 @@ export interface AppviewConfig extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StatusLabel'
+       */
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -214,9 +240,9 @@ export interface AppviewConfig extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ViewMode'
+       *   display name: 'ViewName'
        */
-      viewMode: $PropertyDef<'string', 'nullable', 'single'>;
+      viewName: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.AppviewConfig';
     status: 'ACTIVE';

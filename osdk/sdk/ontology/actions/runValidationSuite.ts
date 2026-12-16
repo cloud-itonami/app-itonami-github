@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runValidationSuite {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,8 +47,8 @@ export namespace runValidationSuite {
       nullable: false;
       type: 'string';
     };
-    isCiBlocking: {
-      displayName: 'IsCiBlocking';
+    isAdmissionGate: {
+      displayName: 'IsAdmissionGate';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -53,11 +59,23 @@ export namespace runValidationSuite {
       nullable: true;
       type: 'timestamp';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     passRate: {
       displayName: 'PassRate';
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     suiteName: {
       displayName: 'SuiteName';
@@ -65,8 +83,8 @@ export namespace runValidationSuite {
       nullable: false;
       type: 'string';
     };
-    testCount: {
-      displayName: 'TestCount';
+    totalTests: {
+      displayName: 'TotalTests';
       multiplicity: false;
       nullable: false;
       type: 'integer';
@@ -86,9 +104,11 @@ export namespace runValidationSuite {
   };
 
   /**
-   * Execute the test suite against linked Kotoba type definitions and update pass rate and lastRunAt.
+   * Executes the registry test suite and updates pass rate and last run timestamp.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +119,19 @@ export namespace runValidationSuite {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCiBlocking?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isAdmissionGate?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly lastRunAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly passRate: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly suiteName: ActionParam.PrimitiveType<'string'>;
 
-    readonly testCount: ActionParam.PrimitiveType<'integer'>;
+    readonly totalTests: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace runValidationSuite {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Execute the test suite against linked Kotoba type definitions and update pass rate and lastRunAt.
+     * Executes the registry test suite and updates pass rate and last run timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runValidationSuite.Params,
@@ -132,29 +156,32 @@ export namespace runValidationSuite {
 }
 
 /**
- * Execute the test suite against linked Kotoba type definitions and update pass rate and lastRunAt.
+ * Executes the registry test suite and updates pass rate and last run timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isCiBlocking]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isAdmissionGate]
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastRunAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} passRate
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} suiteName
- * @param {ActionParam.PrimitiveType<"integer">} testCount
+ * @param {ActionParam.PrimitiveType<"integer">} totalTests
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface runValidationSuite extends ActionDefinition<runValidationSuite.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runValidationSuite';
-    description: 'Execute the test suite against linked Kotoba type definitions and update pass rate and lastRunAt.';
+    description: 'Executes the registry test suite and updates pass rate and last run timestamp.';
     displayName: 'Run Validation Suite';
     modifiedEntities: {
       RegistryTestSuite: {

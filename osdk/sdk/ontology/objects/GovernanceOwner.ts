@@ -17,23 +17,38 @@ import type {
 
 export namespace GovernanceOwner {
   export type PropertyKeys =
+    | 'assignedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'escalationLevel'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastReviewAt'
-    | 'ownedProjectCount'
+    | 'ontologyVerificationState'
     | 'ownerName'
-    | 'reviewCadenceDays'
+    | 'repositoryAnchorId'
+    | 'teamAffiliation'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governedProjects: ProjectRegistry.ObjectSet;
+    readonly overseenProjects: ProjectRegistry.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AssignedAt'
+     */
+    readonly assignedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,6 +70,12 @@ export namespace GovernanceOwner {
     /**
      *   property status: active
      *
+     *   display name: 'EscalationLevel'
+     */
+    readonly escalationLevel: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -67,15 +88,9 @@ export namespace GovernanceOwner {
     /**
      *   property status: active
      *
-     *   display name: 'LastReviewAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastReviewAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'OwnedProjectCount'
-     */
-    readonly ownedProjectCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +100,15 @@ export namespace GovernanceOwner {
     /**
      *   property status: active
      *
-     *   display name: 'ReviewCadenceDays'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reviewCadenceDays: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TeamAffiliation'
+     */
+    readonly teamAffiliation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface GovernanceOwner extends $ObjectTypeDefinition {
     strictProps: GovernanceOwner.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GovernanceOwner';
-    description: 'An individual or team responsible for governance of one or more project registries.';
+    description: 'An accountable governance owner responsible for oversight of one or more registry artifacts.';
     displayName: 'Governance Owner';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,30 @@ export interface GovernanceOwner extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedProjects: $ObjectMetadata.Link<ProjectRegistry, true>;
+      overseenProjects: $ObjectMetadata.Link<ProjectRegistry, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AssignedAt'
+       */
+      assignedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,6 +205,12 @@ export interface GovernanceOwner extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EscalationLevel'
+       */
+      escalationLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -184,15 +223,9 @@ export interface GovernanceOwner extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastReviewAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastReviewAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'OwnedProjectCount'
-       */
-      ownedProjectCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +235,15 @@ export interface GovernanceOwner extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReviewCadenceDays'
+       *   display name: 'RepositoryAnchorId'
        */
-      reviewCadenceDays: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TeamAffiliation'
+       */
+      teamAffiliation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

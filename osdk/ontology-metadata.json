@@ -2,7 +2,7 @@
   "actionTypes": {
     "assign-governance-owner": {
       "apiName": "assign-governance-owner",
-      "description": "Assign or reassign a governance owner to a project registry entry.",
+      "description": "Assigns or updates governance ownership for a project registry entry, setting escalation level.",
       "displayName": "Assign Governance Owner",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "assignedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AssignedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -36,6 +54,15 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
+          "typeClasses": []
+        },
+        "escalationLevel": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "EscalationLevel",
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -100,22 +127,13 @@
             }
           }
         },
-        "lastReviewAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastReviewAt",
+          "displayName": "OntologyVerificationState",
           "required": false,
-          "typeClasses": []
-        },
-        "ownedProjectCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "OwnedProjectCount",
-          "required": true,
           "typeClasses": []
         },
         "ownerName": {
@@ -127,12 +145,21 @@
           "required": true,
           "typeClasses": []
         },
-        "reviewCadenceDays": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ReviewCadenceDays",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "teamAffiliation": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TeamAffiliation",
           "required": true,
           "typeClasses": []
         },
@@ -160,7 +187,7 @@
     },
     "promote-migration-wave": {
       "apiName": "promote-migration-wave",
-      "description": "Mark a migration artifact as completed and advance the associated project to the next wave.",
+      "description": "Advances a migration artifact from pending to in-progress or completed state, updating wave progression.",
       "displayName": "Promote Migration Wave",
       "operations": [
         {
@@ -169,13 +196,13 @@
         }
       ],
       "parameters": {
-        "artifactType": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ArtifactType",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "completedAt": {
@@ -285,12 +312,48 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "sourceWave": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
           "displayName": "SourceWave",
+          "required": true,
+          "typeClasses": []
+        },
+        "startedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "StartedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
           "required": true,
           "typeClasses": []
         },
@@ -327,7 +390,7 @@
     },
     "register-kotoba-type": {
       "apiName": "register-kotoba-type",
-      "description": "Create or update a Kotoba S-form type definition in the registry, validating schema compatibility.",
+      "description": "Registers a new Kotoba S-form type definition in the registry and marks it as registered.",
       "displayName": "Register Kotoba Type",
       "operations": [
         {
@@ -336,6 +399,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -343,15 +415,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "definedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DefinedAt",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -405,7 +468,7 @@
           },
           "description": "",
           "displayName": "FieldCount",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -443,12 +506,39 @@
             }
           }
         },
-        "isAbstract": {
+        "isRegistered": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsAbstract",
+          "displayName": "IsRegistered",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -494,7 +584,7 @@
     },
     "run-validation-suite": {
       "apiName": "run-validation-suite",
-      "description": "Execute the test suite against linked Kotoba type definitions and update pass rate and lastRunAt.",
+      "description": "Executes the registry test suite and updates pass rate and last run timestamp.",
       "displayName": "Run Validation Suite",
       "operations": [
         {
@@ -503,6 +593,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -592,12 +691,12 @@
             }
           }
         },
-        "isCiBlocking": {
+        "isAdmissionGate": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsCiBlocking",
+          "displayName": "IsAdmissionGate",
           "required": false,
           "typeClasses": []
         },
@@ -610,6 +709,15 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "passRate": {
           "dataType": {
             "type": "double"
@@ -617,6 +725,15 @@
           "description": "",
           "displayName": "PassRate",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "suiteName": {
@@ -628,12 +745,12 @@
           "required": true,
           "typeClasses": []
         },
-        "testCount": {
+        "totalTests": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "TestCount",
+          "displayName": "TotalTests",
           "required": true,
           "typeClasses": []
         },
@@ -661,7 +778,7 @@
     },
     "sync-project-registry": {
       "apiName": "sync-project-registry",
-      "description": "Trigger a synchronization of the project registry entry against the upstream GitHub repository, updating metadata and lastSyncedAt timestamp.",
+      "description": "Synchronizes a project entry into the Itonami GitHub registry, updating wave assignment and active status.",
       "displayName": "Sync Project Registry",
       "operations": [
         {
@@ -670,6 +787,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "category": {
           "dataType": {
             "type": "string"
@@ -777,31 +903,49 @@
           "required": false,
           "typeClasses": []
         },
-        "lastSyncedAt": {
+        "language": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Language",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "projectName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProjectName",
+          "required": true,
+          "typeClasses": []
+        },
+        "registrySyncedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastSyncedAt",
+          "displayName": "RegistrySyncedAt",
           "required": false,
           "typeClasses": []
         },
-        "primaryLanguage": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PrimaryLanguage",
+          "displayName": "RepositoryAnchorId",
           "required": false,
-          "typeClasses": []
-        },
-        "repoSlug": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RepoSlug",
-          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -834,121 +978,289 @@
       },
       "rid": "ri.action.sync-project-registry",
       "status": "ACTIVE"
+    },
+    "update-appview-execution-mode": {
+      "apiName": "update-appview-execution-mode",
+      "description": "Updates the execution mode and egress posture for an appview configuration, binding validation digest.",
+      "displayName": "Update Appview Execution Mode",
+      "operations": [
+        {
+          "objectTypeApiName": "AppviewConfig",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "domainRef": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DomainRef",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "statusLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StatusLabel",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "viewName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ViewName",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.update-appview-execution-mode",
+      "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-github under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AppviewConfig": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -957,11 +1269,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "projectRegistries",
-          "cardinality": "ONE",
-          "displayName": "projectRegistries",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ProjectRegistry.project-uses-appview.AppviewConfig",
+          "apiName": "governedProjects",
+          "cardinality": "MANY",
+          "displayName": "governedProjects",
+          "linkTypeRid": "ri.AppviewConfig.appview-config-governs-project.ProjectRegistry",
           "objectTypeApiName": "ProjectRegistry",
           "status": "ACTIVE"
         }
@@ -970,7 +1281,7 @@
         "aliases": [],
         "apiName": "AppviewConfig",
         "datasources": [],
-        "description": "Configuration record for the appview service layer that renders GitHub project views.",
+        "description": "Configuration artifact for the Itonami appview layer, controlling how registry data is surfaced to consumers.",
         "displayName": "Appview Configuration",
         "icon": {
           "color": "#2D72D2",
@@ -980,12 +1291,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "cacheTtlSeconds": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "CacheTtlSeconds",
-            "rid": "ri.AppviewConfig.cacheTtlSeconds",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AppviewConfig.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1004,12 +1315,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "deployedAt": {
+          "domainRef": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "DeployedAt",
-            "rid": "ri.AppviewConfig.deployedAt",
+            "displayName": "DomainRef",
+            "rid": "ri.AppviewConfig.domainRef",
             "status": {
               "type": "active"
             },
@@ -1022,18 +1333,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.AppviewConfig.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "enableStreaming": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EnableStreaming",
-            "rid": "ri.AppviewConfig.enableStreaming",
             "status": {
               "type": "active"
             },
@@ -1076,6 +1375,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AppviewConfig.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AppviewConfig.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "statusLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StatusLabel",
+            "rid": "ri.AppviewConfig.statusLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1100,12 +1435,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "viewMode": {
+          "viewName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ViewMode",
-            "rid": "ri.AppviewConfig.viewMode",
+            "displayName": "ViewName",
+            "rid": "ri.AppviewConfig.viewName",
             "status": {
               "type": "active"
             },
@@ -1122,7 +1457,7 @@
     "GovernanceOwner": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1131,10 +1466,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "governedProjects",
+          "apiName": "overseenProjects",
           "cardinality": "MANY",
-          "displayName": "governedProjects",
-          "linkTypeRid": "ri.GovernanceOwner.owner-governs-project.ProjectRegistry",
+          "displayName": "overseenProjects",
+          "linkTypeRid": "ri.GovernanceOwner.governance-owner-oversees-project.ProjectRegistry",
           "objectTypeApiName": "ProjectRegistry",
           "status": "ACTIVE"
         }
@@ -1143,7 +1478,7 @@
         "aliases": [],
         "apiName": "GovernanceOwner",
         "datasources": [],
-        "description": "An individual or team responsible for governance of one or more project registries.",
+        "description": "An accountable governance owner responsible for oversight of one or more registry artifacts.",
         "displayName": "Governance Owner",
         "icon": {
           "color": "#2D72D2",
@@ -1153,6 +1488,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "assignedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AssignedAt",
+            "rid": "ri.GovernanceOwner.assignedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GovernanceOwner.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1189,6 +1548,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "escalationLevel": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "EscalationLevel",
+            "rid": "ri.GovernanceOwner.escalationLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1213,24 +1584,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastReviewAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastReviewAt",
-            "rid": "ri.GovernanceOwner.lastReviewAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ownedProjectCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "OwnedProjectCount",
-            "rid": "ri.GovernanceOwner.ownedProjectCount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GovernanceOwner.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1249,12 +1608,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewCadenceDays": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ReviewCadenceDays",
-            "rid": "ri.GovernanceOwner.reviewCadenceDays",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GovernanceOwner.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "teamAffiliation": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TeamAffiliation",
+            "rid": "ri.GovernanceOwner.teamAffiliation",
             "status": {
               "type": "active"
             },
@@ -1295,7 +1666,7 @@
     "KotobaTypeDefinition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1304,20 +1675,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "projectRegistries",
+          "apiName": "projectRegistry",
           "cardinality": "ONE",
-          "displayName": "projectRegistries",
+          "displayName": "projectRegistry",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ProjectRegistry.project-has-kotoba-type.KotobaTypeDefinition",
+          "linkTypeRid": "ri.ProjectRegistry.project-uses-kotoba-type.KotobaTypeDefinition",
           "objectTypeApiName": "ProjectRegistry",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "validationSuites",
-          "cardinality": "MANY",
-          "displayName": "validationSuites",
-          "linkTypeRid": "ri.KotobaTypeDefinition.kotoba-type-validated-by.RegistryTestSuite",
-          "objectTypeApiName": "RegistryTestSuite",
           "status": "ACTIVE"
         }
       ],
@@ -1325,7 +1688,7 @@
         "aliases": [],
         "apiName": "KotobaTypeDefinition",
         "datasources": [],
-        "description": "An S-form type definition within the Kotoba schema system, used to model domain entities for the Itonami platform.",
+        "description": "A Kotoba S-form type definition used for ontology object classification and validation within the Itonami system.",
         "displayName": "Kotoba Type Definition",
         "icon": {
           "color": "#2D72D2",
@@ -1335,24 +1698,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.KotobaTypeDefinition.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotobaTypeDefinition.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "definedAt": {
+          "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "DefinedAt",
-            "rid": "ri.KotobaTypeDefinition.definedAt",
+            "displayName": "CreatedAt",
+            "rid": "ri.KotobaTypeDefinition.createdAt",
             "status": {
               "type": "active"
             },
@@ -1419,12 +1782,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAbstract": {
+          "isRegistered": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsAbstract",
-            "rid": "ri.KotobaTypeDefinition.isAbstract",
+            "displayName": "IsRegistered",
+            "rid": "ri.KotobaTypeDefinition.isRegistered",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotobaTypeDefinition.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.KotobaTypeDefinition.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotobaTypeDefinition.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1489,7 +1888,7 @@
     "MigrationArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1498,9 +1897,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "projectRegistries",
+          "apiName": "projectRegistry",
           "cardinality": "ONE",
-          "displayName": "projectRegistries",
+          "displayName": "projectRegistry",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.ProjectRegistry.project-has-migration.MigrationArtifact",
           "objectTypeApiName": "ProjectRegistry",
@@ -1511,7 +1910,7 @@
         "aliases": [],
         "apiName": "MigrationArtifact",
         "datasources": [],
-        "description": "A migration tracking record (EDN or TODO) that governs the transition of a project between waves.",
+        "description": "A migration artifact tracking the state and progress of a project migration between waves.",
         "displayName": "Migration Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -1521,12 +1920,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "artifactType": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArtifactType",
-            "rid": "ri.MigrationArtifact.artifactType",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MigrationArtifact.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1617,12 +2016,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MigrationArtifact.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MigrationArtifact.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "sourceWave": {
             "dataType": {
               "type": "integer"
             },
             "displayName": "SourceWave",
             "rid": "ri.MigrationArtifact.sourceWave",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "StartedAt",
+            "rid": "ri.MigrationArtifact.startedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.MigrationArtifact.status",
             "status": {
               "type": "active"
             },
@@ -1675,7 +2122,7 @@
     "ProjectRegistry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1683,14 +2130,6 @@
         }
       },
       "linkTypes": [
-        {
-          "apiName": "kotobaTypes",
-          "cardinality": "MANY",
-          "displayName": "kotobaTypes",
-          "linkTypeRid": "ri.ProjectRegistry.project-has-kotoba-type.KotobaTypeDefinition",
-          "objectTypeApiName": "KotobaTypeDefinition",
-          "status": "ACTIVE"
-        },
         {
           "apiName": "migrationArtifacts",
           "cardinality": "MANY",
@@ -1700,20 +2139,56 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "appviewConfigs",
+          "apiName": "kotobaTypeDefinitions",
           "cardinality": "MANY",
-          "displayName": "appviewConfigs",
-          "linkTypeRid": "ri.ProjectRegistry.project-uses-appview.AppviewConfig",
+          "displayName": "kotobaTypeDefinitions",
+          "linkTypeRid": "ri.ProjectRegistry.project-uses-kotoba-type.KotobaTypeDefinition",
+          "objectTypeApiName": "KotobaTypeDefinition",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "governanceOwner",
+          "cardinality": "ONE",
+          "displayName": "governanceOwner",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.GovernanceOwner.governance-owner-oversees-project.ProjectRegistry",
+          "objectTypeApiName": "GovernanceOwner",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "testSuite",
+          "cardinality": "ONE",
+          "displayName": "testSuite",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RegistryTestSuite.test-suite-validates-project.ProjectRegistry",
+          "objectTypeApiName": "RegistryTestSuite",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "appviewConfig",
+          "cardinality": "ONE",
+          "displayName": "appviewConfig",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.AppviewConfig.appview-config-governs-project.ProjectRegistry",
           "objectTypeApiName": "AppviewConfig",
           "status": "ACTIVE"
         },
         {
-          "apiName": "governingOwners",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "governingOwners",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GovernanceOwner.owner-governs-project.ProjectRegistry",
-          "objectTypeApiName": "GovernanceOwner",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-github-registry-to-repository-anchor.ProjectRegistry",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-github-registry-to-canonical-parent.ProjectRegistry",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1721,7 +2196,7 @@
         "aliases": [],
         "apiName": "ProjectRegistry",
         "datasources": [],
-        "description": "A registered GitHub project tracked by the Itonami platform, containing metadata about the repository and its governance state.",
+        "description": "A registered Itonami project entry within the GitHub application registry, tracking lifecycle state and wave assignment.",
         "displayName": "Project Registry",
         "icon": {
           "color": "#2D72D2",
@@ -1731,6 +2206,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProjectRegistry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "category": {
             "dataType": {
               "type": "string"
@@ -1815,36 +2302,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastSyncedAt": {
+          "language": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Language",
+            "rid": "ri.ProjectRegistry.language",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProjectRegistry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "projectName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProjectName",
+            "rid": "ri.ProjectRegistry.projectName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrySyncedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastSyncedAt",
-            "rid": "ri.ProjectRegistry.lastSyncedAt",
+            "displayName": "RegistrySyncedAt",
+            "rid": "ri.ProjectRegistry.registrySyncedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "primaryLanguage": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PrimaryLanguage",
-            "rid": "ri.ProjectRegistry.primaryLanguage",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "repoSlug": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RepoSlug",
-            "rid": "ri.ProjectRegistry.repoSlug",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProjectRegistry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1897,7 +2408,7 @@
     "RegistryTestSuite": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1906,12 +2417,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "validatedTypes",
-          "cardinality": "ONE",
-          "displayName": "validatedTypes",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KotobaTypeDefinition.kotoba-type-validated-by.RegistryTestSuite",
-          "objectTypeApiName": "KotobaTypeDefinition",
+          "apiName": "validatedProjects",
+          "cardinality": "MANY",
+          "displayName": "validatedProjects",
+          "linkTypeRid": "ri.RegistryTestSuite.test-suite-validates-project.ProjectRegistry",
+          "objectTypeApiName": "ProjectRegistry",
           "status": "ACTIVE"
         }
       ],
@@ -1919,7 +2429,7 @@
         "aliases": [],
         "apiName": "RegistryTestSuite",
         "datasources": [],
-        "description": "A test suite record that validates Kotoba type definitions and registry integrity.",
+        "description": "A validation test suite that verifies registry integrity, Kotoba type conformance, and migration artifact consistency.",
         "displayName": "Registry Test Suite",
         "icon": {
           "color": "#2D72D2",
@@ -1929,6 +2439,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RegistryTestSuite.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1989,12 +2511,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCiBlocking": {
+          "isAdmissionGate": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsCiBlocking",
-            "rid": "ri.RegistryTestSuite.isCiBlocking",
+            "displayName": "IsAdmissionGate",
+            "rid": "ri.RegistryTestSuite.isAdmissionGate",
             "status": {
               "type": "active"
             },
@@ -2013,12 +2535,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RegistryTestSuite.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "passRate": {
             "dataType": {
               "type": "double"
             },
             "displayName": "PassRate",
             "rid": "ri.RegistryTestSuite.passRate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RegistryTestSuite.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2037,12 +2583,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "testCount": {
+          "totalTests": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "TestCount",
-            "rid": "ri.RegistryTestSuite.testCount",
+            "displayName": "TotalTests",
+            "rid": "ri.RegistryTestSuite.totalTests",
             "status": {
               "type": "active"
             },
@@ -2079,54 +2625,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiGithubRegistryGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "itonamiGithubRegistryGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-github-registry-to-repository-anchor.ProjectRegistry",
+          "objectTypeApiName": "ProjectRegistry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiGithubRegistryDomainItems",
+          "cardinality": "MANY",
+          "displayName": "itonamiGithubRegistryDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-github-registry-to-canonical-parent.ProjectRegistry",
+          "objectTypeApiName": "ProjectRegistry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiGithub",
-    "description": "Ontology for managing GitHub-hosted project registries, Kotoba S-form type definitions, and migration artifacts within the Itonami cloud platform.",
+    "description": "Governed ontology for the Itonami GitHub application registry, covering project registration, Kotoba type definitions, migration artifacts, governance ownership, validation suites, and appview configu",
     "displayName": "Itonami GitHub Registry Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-github-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
