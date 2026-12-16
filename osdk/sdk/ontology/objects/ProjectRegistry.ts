@@ -1,10 +1,13 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KotobaTypeDefinition } from './KotobaTypeDefinition.js';
 import type { MigrationArtifact } from './MigrationArtifact.js';
-import type { AppviewConfig } from './AppviewConfig.js';
+import type { KotobaTypeDefinition } from './KotobaTypeDefinition.js';
 import type { GovernanceOwner } from './GovernanceOwner.js';
+import type { RegistryTestSuite } from './RegistryTestSuite.js';
+import type { AppviewConfig } from './AppviewConfig.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,6 +23,7 @@ import type {
 
 export namespace ProjectRegistry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'category'
     | 'createdAt'
     | 'egressPermitted'
@@ -27,21 +31,32 @@ export namespace ProjectRegistry {
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastSyncedAt'
-    | 'primaryLanguage'
-    | 'repoSlug'
+    | 'language'
+    | 'ontologyVerificationState'
+    | 'projectName'
+    | 'registrySyncedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'wave';
 
   export interface Links {
-    readonly appviewConfigs: AppviewConfig.ObjectSet;
-    readonly governingOwners: $SingleLinkAccessor<GovernanceOwner>;
-    readonly kotobaTypes: KotobaTypeDefinition.ObjectSet;
+    readonly appviewConfig: $SingleLinkAccessor<AppviewConfig>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly governanceOwner: $SingleLinkAccessor<GovernanceOwner>;
+    readonly kotobaTypeDefinitions: KotobaTypeDefinition.ObjectSet;
     readonly migrationArtifacts: MigrationArtifact.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly testSuite: $SingleLinkAccessor<RegistryTestSuite>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +102,33 @@ export namespace ProjectRegistry {
     /**
      *   property status: active
      *
-     *   display name: 'LastSyncedAt'
+     *   display name: 'Language'
      */
-    readonly lastSyncedAt: $PropType['timestamp'] | undefined;
+    readonly language: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PrimaryLanguage'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly primaryLanguage: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RepoSlug'
+     *   display name: 'ProjectName'
      */
-    readonly repoSlug: $PropType['string'] | undefined;
+    readonly projectName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrySyncedAt'
+     */
+    readonly registrySyncedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -150,7 +177,7 @@ export interface ProjectRegistry extends $ObjectTypeDefinition {
     strictProps: ProjectRegistry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ProjectRegistry';
-    description: 'A registered GitHub project tracked by the Itonami platform, containing metadata about the repository and its governance state.';
+    description: 'A registered Itonami project entry within the GitHub application registry, tracking lifecycle state and wave assignment.';
     displayName: 'Project Registry';
     icon: {
       type: 'blueprint';
@@ -159,21 +186,30 @@ export interface ProjectRegistry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      appviewConfigs: $ObjectMetadata.Link<AppviewConfig, true>;
-      governingOwners: $ObjectMetadata.Link<GovernanceOwner, false>;
-      kotobaTypes: $ObjectMetadata.Link<KotobaTypeDefinition, true>;
+      appviewConfig: $ObjectMetadata.Link<AppviewConfig, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      governanceOwner: $ObjectMetadata.Link<GovernanceOwner, false>;
+      kotobaTypeDefinitions: $ObjectMetadata.Link<KotobaTypeDefinition, true>;
       migrationArtifacts: $ObjectMetadata.Link<MigrationArtifact, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      testSuite: $ObjectMetadata.Link<RegistryTestSuite, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +255,33 @@ export interface ProjectRegistry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastSyncedAt'
+       *   display name: 'Language'
        */
-      lastSyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      language: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PrimaryLanguage'
+       *   display name: 'OntologyVerificationState'
        */
-      primaryLanguage: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RepoSlug'
+       *   display name: 'ProjectName'
        */
-      repoSlug: $PropertyDef<'string', 'nullable', 'single'>;
+      projectName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrySyncedAt'
+       */
+      registrySyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

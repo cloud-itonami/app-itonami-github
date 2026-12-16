@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerKotobaType {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
-    };
-    definedAt: {
-      displayName: 'DefinedAt';
-      multiplicity: false;
-      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -44,7 +44,7 @@ export namespace registerKotobaType {
     fieldCount: {
       displayName: 'FieldCount';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
     };
     governanceStatus: {
@@ -53,11 +53,29 @@ export namespace registerKotobaType {
       nullable: false;
       type: 'string';
     };
-    isAbstract: {
-      displayName: 'IsAbstract';
+    isRegistered: {
+      displayName: 'IsRegistered';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     schemaVersion: {
       displayName: 'SchemaVersion';
@@ -86,12 +104,12 @@ export namespace registerKotobaType {
   };
 
   /**
-   * Create or update a Kotoba S-form type definition in the registry, validating schema compatibility.
+   * Registers a new Kotoba S-form type definition in the registry and marks it as registered.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly definedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,11 +117,17 @@ export namespace registerKotobaType {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fieldCount: ActionParam.PrimitiveType<'integer'>;
+    readonly fieldCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAbstract?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isRegistered: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly schemaVersion: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +141,7 @@ export namespace registerKotobaType {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create or update a Kotoba S-form type definition in the registry, validating schema compatibility.
+     * Registers a new Kotoba S-form type definition in the registry and marks it as registered.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerKotobaType.Params,
@@ -132,20 +156,23 @@ export namespace registerKotobaType {
 }
 
 /**
- * Create or update a Kotoba S-form type definition in the registry, validating schema compatibility.
+ * Registers a new Kotoba S-form type definition in the registry and marks it as registered.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [definedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} fieldCount
+ * @param {ActionParam.PrimitiveType<"integer">} [fieldCount]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAbstract]
+ * @param {ActionParam.PrimitiveType<"boolean">} isRegistered
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} schemaVersion
  * @param {ActionParam.PrimitiveType<"string">} typeName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -154,7 +181,7 @@ export namespace registerKotobaType {
 export interface registerKotobaType extends ActionDefinition<registerKotobaType.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerKotobaType';
-    description: 'Create or update a Kotoba S-form type definition in the registry, validating schema compatibility.';
+    description: 'Registers a new Kotoba S-form type definition in the registry and marks it as registered.';
     displayName: 'Register Kotoba Type';
     modifiedEntities: {
       KotobaTypeDefinition: {

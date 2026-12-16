@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace promoteMigrationWave {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    artifactType: {
-      displayName: 'ArtifactType';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     completedAt: {
@@ -59,11 +59,35 @@ export namespace promoteMigrationWave {
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     sourceWave: {
       displayName: 'SourceWave';
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    startedAt: {
+      displayName: 'StartedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    status: {
+      displayName: 'Status';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     targetWave: {
       displayName: 'TargetWave';
@@ -86,10 +110,10 @@ export namespace promoteMigrationWave {
   };
 
   /**
-   * Mark a migration artifact as completed and advance the associated project to the next wave.
+   * Advances a migration artifact from pending to in-progress or completed state, updating wave progression.
    */
   export interface Params {
-    readonly artifactType: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -105,7 +129,15 @@ export namespace promoteMigrationWave {
 
     readonly isBlocking?: ActionParam.PrimitiveType<'boolean'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly sourceWave: ActionParam.PrimitiveType<'integer'>;
+
+    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly status: ActionParam.PrimitiveType<'string'>;
 
     readonly targetWave: ActionParam.PrimitiveType<'integer'>;
 
@@ -117,7 +149,7 @@ export namespace promoteMigrationWave {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a migration artifact as completed and advance the associated project to the next wave.
+     * Advances a migration artifact from pending to in-progress or completed state, updating wave progression.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: promoteMigrationWave.Params,
@@ -132,13 +164,13 @@ export namespace promoteMigrationWave {
 }
 
 /**
- * Mark a migration artifact as completed and advance the associated project to the next wave.
+ * Advances a migration artifact from pending to in-progress or completed state, updating wave progression.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} artifactType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -146,7 +178,11 @@ export namespace promoteMigrationWave {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isBlocking]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} sourceWave
+ * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
+ * @param {ActionParam.PrimitiveType<"string">} status
  * @param {ActionParam.PrimitiveType<"integer">} targetWave
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +190,7 @@ export namespace promoteMigrationWave {
 export interface promoteMigrationWave extends ActionDefinition<promoteMigrationWave.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'promoteMigrationWave';
-    description: 'Mark a migration artifact as completed and advance the associated project to the next wave.';
+    description: 'Advances a migration artifact from pending to in-progress or completed state, updating wave progression.';
     displayName: 'Promote Migration Wave';
     modifiedEntities: {
       MigrationArtifact: {

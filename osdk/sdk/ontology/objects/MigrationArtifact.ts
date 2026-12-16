@@ -17,7 +17,7 @@ import type {
 
 export namespace MigrationArtifact {
   export type PropertyKeys =
-    | 'artifactType'
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
@@ -25,22 +25,26 @@ export namespace MigrationArtifact {
     | 'executionMode'
     | 'governanceStatus'
     | 'isBlocking'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sourceWave'
+    | 'startedAt'
+    | 'status'
     | 'targetWave'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly projectRegistries: $SingleLinkAccessor<ProjectRegistry>;
+    readonly projectRegistry: $SingleLinkAccessor<ProjectRegistry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly artifactType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,9 +90,33 @@ export namespace MigrationArtifact {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'SourceWave'
      */
     readonly sourceWave: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartedAt'
+     */
+    readonly startedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Status'
+     */
+    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface MigrationArtifact extends $ObjectTypeDefinition {
     strictProps: MigrationArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MigrationArtifact';
-    description: 'A migration tracking record (EDN or TODO) that governs the transition of a project between waves.';
+    description: 'A migration artifact tracking the state and progress of a project migration between waves.';
     displayName: 'Migration Artifact';
     icon: {
       type: 'blueprint';
@@ -146,13 +174,13 @@ export interface MigrationArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      projectRegistries: $ObjectMetadata.Link<ProjectRegistry, false>;
+      projectRegistry: $ObjectMetadata.Link<ProjectRegistry, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +189,9 @@ export interface MigrationArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactType'
+       *   display name: 'CanonicalTargetId'
        */
-      artifactType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +237,33 @@ export interface MigrationArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SourceWave'
        */
       sourceWave: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartedAt'
+       */
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Status'
+       */
+      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

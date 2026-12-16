@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KotobaTypeDefinition } from './KotobaTypeDefinition.js';
+import type { ProjectRegistry } from './ProjectRegistry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,33 @@ import type {
 
 export namespace RegistryTestSuite {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCiBlocking'
+    | 'isAdmissionGate'
     | 'lastRunAt'
+    | 'ontologyVerificationState'
     | 'passRate'
+    | 'repositoryAnchorId'
     | 'suiteName'
-    | 'testCount'
+    | 'totalTests'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly validatedTypes: $SingleLinkAccessor<KotobaTypeDefinition>;
+    readonly validatedProjects: ProjectRegistry.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,9 +77,9 @@ export namespace RegistryTestSuite {
     /**
      *   property status: active
      *
-     *   display name: 'IsCiBlocking'
+     *   display name: 'IsAdmissionGate'
      */
-    readonly isCiBlocking: $PropType['boolean'] | undefined;
+    readonly isAdmissionGate: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +89,21 @@ export namespace RegistryTestSuite {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PassRate'
      */
     readonly passRate: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +113,9 @@ export namespace RegistryTestSuite {
     /**
      *   property status: active
      *
-     *   display name: 'TestCount'
+     *   display name: 'TotalTests'
      */
-    readonly testCount: $PropType['integer'] | undefined;
+    readonly totalTests: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface RegistryTestSuite extends $ObjectTypeDefinition {
     strictProps: RegistryTestSuite.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RegistryTestSuite';
-    description: 'A test suite record that validates Kotoba type definitions and registry integrity.';
+    description: 'A validation test suite that verifies registry integrity, Kotoba type conformance, and migration artifact consistency.';
     displayName: 'Registry Test Suite';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface RegistryTestSuite extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      validatedTypes: $ObjectMetadata.Link<KotobaTypeDefinition, false>;
+      validatedProjects: $ObjectMetadata.Link<ProjectRegistry, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +218,9 @@ export interface RegistryTestSuite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCiBlocking'
+       *   display name: 'IsAdmissionGate'
        */
-      isCiBlocking: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isAdmissionGate: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +230,21 @@ export interface RegistryTestSuite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PassRate'
        */
       passRate: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +254,9 @@ export interface RegistryTestSuite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TestCount'
+       *   display name: 'TotalTests'
        */
-      testCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      totalTests: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
